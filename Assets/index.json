@@ -516,6 +516,13 @@
 		]
 	},
 	{
+		"path": "Assets/Text/JavaScript/NodeScripts/ZoneTrigger.js",
+		"mime": "text/javascript",
+		"tags": [
+			"NodeScript"
+		]
+	},
+	{
 		"path": "Assets/Text/JavaScript/Pyramid.js",
 		"mime": "text/javascript"
 	},
