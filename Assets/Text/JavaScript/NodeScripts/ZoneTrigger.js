@@ -24,7 +24,10 @@
  *   off, for example { "player": true }. Values are compared strictly (===). An empty object lets
  *   every body in. (default: {})
  * - once: Fire the enter action only once and then stop reacting, so its changes stay for the
- *   rest of the run. (default: false)
+ *   rest of the run. The zone marks itself as fired with userData.zoneTriggerFired, so Undo
+ *   re-arms it and a scene saved after it fired stays fired. Delete that key to re-arm it by
+ *   hand. Two ZoneTriggers with once on the same node share that flag, so give each its own
+ *   zone. (default: false)
  *
  * Requirements: Must be attached to a BodyNode. Make the node a sensor so bodies pass through the
  * zone, or leave it solid to get a plate that bodies rest on. Box2D doesn't report contacts
@@ -83,11 +86,16 @@ class ZoneTrigger {
 		this.contactCounts = new Map(); // BodyNode -> touching fixture pairs
 		this.inside = new Set(); // matching bodies inside the zone, as of the last update
 		this.saved = new Map(); // changed node -> its values from before enterProps
-		this.done = false;
 	}
 
 	update(delta) {
-		if (!this.node || this.done) {
+		if (!this.node) {
+			return;
+		}
+		if (this.hasFired()) {
+			this.contactCounts.clear();
+			this.inside.clear();
+			this.saved.clear();
 			return;
 		}
 
@@ -137,7 +145,7 @@ class ZoneTrigger {
 	// BeginContact and EndContact come in pairs, so counting them tracks the overlap per body,
 	// including bodies made of several fixtures.
 	onBeginContact(other, contact) {
-		if (other) {
+		if (other && !this.hasFired()) {
 			this.contactCounts.set(other, (this.contactCounts.get(other) || 0) + 1);
 		}
 	}
@@ -158,10 +166,16 @@ class ZoneTrigger {
 			this.assign(target, this.enterProps);
 		}
 
+		// Set after enterProps, which may replace this node's userData
 		if (this.once && targets.length > 0) {
-			this.done = true;
-			this.contactCounts.clear();
+			this.node.userData = { ...this.node.userData, zoneTriggerFired: true };
 		}
+	}
+
+	// Kept in the node's userData rather than in the script, because Undo restores the nodes but
+	// keeps the script instance: a flag on the instance would outlive a rewind.
+	hasFired() {
+		return this.once && this.node.userData?.zoneTriggerFired === true;
 	}
 
 	exit(targets) {
