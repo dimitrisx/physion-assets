@@ -376,6 +376,13 @@
 		]
 	},
 	{
+		"path": "Assets/Text/JavaScript/NodeScripts/Buoyancy.js",
+		"mime": "text/javascript",
+		"tags": [
+			"NodeScript"
+		]
+	},
+	{
 		"path": "Assets/Text/JavaScript/NodeScripts/Chaser.js",
 		"mime": "text/javascript",
 		"tags": [
@@ -384,6 +391,13 @@
 	},
 	{
 		"path": "Assets/Text/JavaScript/NodeScripts/CircularMotion.js",
+		"mime": "text/javascript",
+		"tags": [
+			"NodeScript"
+		]
+	},
+	{
+		"path": "Assets/Text/JavaScript/NodeScripts/Counter.js",
 		"mime": "text/javascript",
 		"tags": [
 			"NodeScript"
@@ -404,6 +418,13 @@
 		]
 	},
 	{
+		"path": "Assets/Text/JavaScript/NodeScripts/ForceZone.js",
+		"mime": "text/javascript",
+		"tags": [
+			"NodeScript"
+		]
+	},
+	{
 		"path": "Assets/Text/JavaScript/NodeScripts/Generator.js",
 		"mime": "text/javascript",
 		"tags": [
@@ -412,6 +433,13 @@
 	},
 	{
 		"path": "Assets/Text/JavaScript/NodeScripts/GravityPad.js",
+		"mime": "text/javascript",
+		"tags": [
+			"NodeScript"
+		]
+	},
+	{
+		"path": "Assets/Text/JavaScript/NodeScripts/KeyAction.js",
 		"mime": "text/javascript",
 		"tags": [
 			"NodeScript"
@@ -432,6 +460,13 @@
 		]
 	},
 	{
+		"path": "Assets/Text/JavaScript/NodeScripts/LookAt.js",
+		"mime": "text/javascript",
+		"tags": [
+			"NodeScript"
+		]
+	},
+	{
 		"path": "Assets/Text/JavaScript/NodeScripts/MouseSteering.js",
 		"mime": "text/javascript",
 		"tags": [
@@ -440,6 +475,13 @@
 	},
 	{
 		"path": "Assets/Text/JavaScript/NodeScripts/NotePlayer.js",
+		"mime": "text/javascript",
+		"tags": [
+			"NodeScript"
+		]
+	},
+	{
+		"path": "Assets/Text/JavaScript/NodeScripts/PathFollower.js",
 		"mime": "text/javascript",
 		"tags": [
 			"NodeScript"
@@ -489,6 +531,20 @@
 	},
 	{
 		"path": "Assets/Text/JavaScript/NodeScripts/SimpleCarController.js",
+		"mime": "text/javascript",
+		"tags": [
+			"NodeScript"
+		]
+	},
+	{
+		"path": "Assets/Text/JavaScript/NodeScripts/Sticky.js",
+		"mime": "text/javascript",
+		"tags": [
+			"NodeScript"
+		]
+	},
+	{
+		"path": "Assets/Text/JavaScript/NodeScripts/Teleporter.js",
 		"mime": "text/javascript",
 		"tags": [
 			"NodeScript"
